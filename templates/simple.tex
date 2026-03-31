@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{parskip}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+\setmainfont{Arial}
+
+% Primary color
+\definecolor{primary}{RGB}{0, 102, 204}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=primary,
+    linkcolor=primary
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+% Header
+\noindent
+\begin{minipage}[t]{0.7\textwidth}
+    {\Huge \textbf{John Doe}}
+    
+    \vspace{0.2cm}
+    \small
+    \href{mailto:john.doe@email.com}{📧 john.doe@email.com} \\
+    📱 +1 (123) 456-7890 \\
+    \href{https://linkedin.com/in/johndoe}{🔗 LinkedIn} | 
+    \href{https://github.com/johndoe}{🐱 GitHub} | 
+    \href{https://johndoe.dev}{🌐 Portfolio}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.25\textwidth}
+    \raggedleft
+    \small
+    Generated: 2024-01-15
+\end{minipage}
+
+\vspace{0.5cm}
+
+% Summary
+\section*{\color{primary}Summary}
+Computer Science student with expertise in full-stack development and machine learning. Seeking internship opportunities to apply technical skills in real-world projects.
+
+% Education
+\section*{\color{primary}Education}
+\textbf{University of Technology} \hfill City, State
+\newline
+\textit{B.Tech in Computer Science} \hfill 2021 - 2025
+\newline
+GPA: 3.8/4.0
+\newline
+Dean's List, Academic Scholarship
+
+% Experience
+\section*{\color{primary}Experience}
+\textbf{Software Developer Intern} \hfill Remote
+\newline
+\textit{Tech Company Inc.} \hfill Jun 2023 - Aug 2023
+\begin{itemize}[leftmargin=*]
+    \item Developed web applications using React and Node.js
+    \item Implemented REST APIs and database schemas
+    \item Collaborated with team using Git and Agile methodology
+\end{itemize}
+
+% Projects
+\section*{\color{primary}Projects}
+\textbf{E-commerce Website} \hfill \href{https://github.com/johndoe/ecommerce}{Link}
+\newline
+\small \textit{Technologies: React, Node.js, MongoDB, AWS}
+\begin{itemize}[leftmargin=*]
+    \item Built full-stack e-commerce platform with user authentication
+    \item Integrated payment gateway and inventory management
+    \item Deployed on AWS with CI/CD pipeline
+\end{itemize}
+
+% Skills
+\section*{\color{primary}Skills}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+Programming & Python, Java, JavaScript, C++, SQL \\
+Frameworks & React, Node.js, TensorFlow, Django, Spring Boot \\
+Tools & Git, Docker, AWS, VS Code, JIRA \\
+Languages & English (Fluent), Spanish (Intermediate) \\
+Certifications & AWS Certified Developer, Google Data Analytics \\
+\end{tabularx}
+
+\end{document}

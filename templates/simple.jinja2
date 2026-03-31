@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+% Remove page numbers
+\pagestyle{empty}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=black
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% IMPORTANT: Use titlesec to control section spacing
+\usepackage{titlesec}
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}[right-sep]
+\titlespacing*{\section}{0pt}{2pt}{0pt}  % 2pt before heading, 0pt after heading
+
+% Remove paragraph indentation globally
+\setlength{\parindent}{0pt}
+
+% Line with NO space before it - will be right after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    \href{mailto:{{ email }}}{ {{ email }} }{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links - Force black color
+    {% if linkedin %}\textcolor{black}{\href{ {{ linkedin }} }{LinkedIn}}{% endif %}
+    {% if github %}{% if linkedin %} | {% endif %}\textcolor{black}{\href{ {{ github }} }{GitHub}}{% endif %}
+    {% if leetcode %}{% if linkedin or github %} | {% endif %}\textcolor{black}{\href{ {{ leetcode }} }{LeetCode}}{% endif %}
+    {% if portfolio %}{% if linkedin or github or leetcode %} | {% endif %}\textcolor{black}{\href{ {{ portfolio }} }{Portfolio}}{% endif %}
+\end{center}
+
+\vspace{4pt}
+
+{% if objective %}
+\section*{SUMMARY}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{EDUCATION}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} } \hfill \textit{ {{ edu.years }} }
+
+\emph{ {{ edu.degree }} }{% if edu.gpa %} — CGPA: {{ edu.gpa }}{% endif %}{% if edu.percentage %} — Percentage: {{ edu.percentage }}{% endif %} \hfill \textit{ {{ edu.location }} }
+
+{% if edu.achievements %}
+\small {{ edu.achievements }}
+\normalsize
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{EXPERIENCE}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} } \hfill \textit{ {{ exp.location }} }
+
+\textit{ {{ exp.company }} } \hfill \textit{ {{ exp.years }} }
+
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{PROJECTS}
+\sectionline
+
+{% for proj in projects %}
+{% if proj.link %}
+\textbf{\underline{\href{ {{ proj.link }} }{ {{ proj.name }} }}}
+{% else %}
+\textbf{\underline{ {{ proj.name }} }}
+{% endif %}
+
+{% if proj.technologies %}
+\small \textit{Technologies: {{ proj.technologies }}}
+\normalsize
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if skills.programming or skills.frameworks or skills.tools or skills.languages %}
+\section*{SKILLS}
+\sectionline
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+{% if certifications %}
+\section*{CERTIFICATIONS}
+\sectionline
+
+\noindent
+\begin{itemize}[leftmargin=*]
+    {% for cert in certifications %}
+    \item {% if cert.link %}\href{ {{ cert.link }} }{{ '{' }}{{ cert.name }}{{ '}' }}{% else %}{{ cert.name }}{% endif %}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+
+\end{document}

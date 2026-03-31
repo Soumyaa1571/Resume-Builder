@@ -1,0 +1,229 @@
+{% comment %} 
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[{{ template.color }}]{xcolor}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\setmainfont{ {{ template.font }} }
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+\usepackage{parskip}
+\usepackage{tabularx}
+
+% Color definitions based on selected color
+\definecolor{primary}{RGB}{ {{ color_rgb }} }
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=primary,
+    linkcolor=primary
+}
+
+\begin{document}
+
+% Header Section
+\noindent
+\begin{minipage}[t]{0.7\textwidth}
+    {\Huge \textbf{ {{ personal.name | escape_latex }} }}
+    
+    \vspace{0.2cm}
+    \small
+    \href{mailto:{{ personal.email | escape_latex }}}{📧 {{ personal.email | escape_latex }}} \\
+    {% if personal.phone %}📱 {{ personal.phone | escape_latex }} \\{% endif %}
+    {% if personal.linkedin %}\href{ {{ personal.linkedin | escape_latex }} }{🔗 LinkedIn} | {% endif %}
+    {% if personal.github %}\href{ {{ personal.github | escape_latex }} }{🐱 GitHub} | {% endif %}
+    {% if personal.portfolio %}\href{ {{ personal.portfolio | escape_latex }} }{🌐 Portfolio}{% endif %}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.25\textwidth}
+    \raggedleft
+    \small
+    Generated: {{ metadata.generated_date }}
+\end{minipage}
+
+\vspace{0.5cm}
+
+% Summary Section
+{% if personal.objective %}
+\section*{{\color{primary}Summary}}
+{{ personal.objective | escape_latex }}
+{% endif %}
+
+% Education Section
+\section*{{\color{primary}Education}}
+{% for edu in education %}
+\textbf{ {{ edu.institution | escape_latex }} } \hfill {{ edu.location | escape_latex if edu.location else '' }}
+{% if edu.degree %}
+\newline
+\textit{ {{ edu.degree | escape_latex }} } \hfill {{ edu.years | escape_latex }}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa | escape_latex }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+
+% Experience Section
+{% if experience %}
+\section*{{\color{primary}Experience}}
+{% for exp in experience %}
+\textbf{ {{ exp.position | escape_latex }} } \hfill {{ exp.location | escape_latex if exp.location else '' }}
+{% if exp.company %}
+\newline
+\textit{ {{ exp.company | escape_latex }} } \hfill {{ exp.years | escape_latex }}
+{% endif %}
+{% if exp.description %}
+{{ exp.description | format_bullets | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+{% endif %}
+
+% Projects Section
+{% if projects %}
+\section*{{\color{primary}Projects}}
+{% for proj in projects %}
+\textbf{ {{ proj.name | escape_latex }} } {% if proj.link %}\hfill \href{ {{ proj.link | escape_latex }} }{🔗 Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies | escape_latex }}}
+{% endif %}
+{% if proj.description %}
+{{ proj.description | format_bullets | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+{% endif %}
+
+% Skills Section
+\section*{{\color{primary}Skills}}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{: \hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming | escape_latex }} \\
+{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks | escape_latex }} \\
+{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools | escape_latex }} \\
+{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages | escape_latex }} \\
+{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications | escape_latex }} \\
+{% endif %}
+\end{tabularx}
+
+\end{document} {% endcomment %}
+
+
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\setmainfont{ {{ template.font }} }
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+\usepackage{parskip}
+\usepackage{tabularx}
+
+\hypersetup{
+    colorlinks=false,
+    urlcolor=black,
+    linkcolor=black
+}
+
+\begin{document}
+
+% Header Section
+\begin{center}
+    {\Huge \textbf{ {{ personal.name | escape_latex }} }}
+    
+    \vspace{0.2cm}
+    \small
+    \href{mailto:{{ personal.email | escape_latex }}}{📧 {{ personal.email | escape_latex }}} \\
+    {% if personal.phone %}📱 {{ personal.phone | escape_latex }} \\{% endif %}
+    {% if personal.linkedin %}\href{ {{ personal.linkedin | escape_latex }} }{🔗 LinkedIn} | {% endif %}
+    {% if personal.github %}\href{ {{ personal.github | escape_latex }} }{🐱 GitHub} | {% endif %}
+    {% if personal.portfolio %}\href{ {{ personal.portfolio | escape_latex }} }{🌐 Portfolio}{% endif %}
+\end{center}
+
+\vspace{0.5cm}
+
+% Summary Section
+{% if personal.objective %}
+\section*{Summary}
+{{ personal.objective | escape_latex }}
+{% endif %}
+
+% Education Section
+\section*{Education}
+{% for edu in education %}
+\textbf{ {{ edu.institution | escape_latex }} } \hfill {{ edu.location | escape_latex if edu.location else '' }}
+{% if edu.degree %}
+\newline
+\textit{ {{ edu.degree | escape_latex }} } \hfill {{ edu.years | escape_latex }}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa | escape_latex }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+
+% Experience Section
+{% if experience %}
+\section*{Experience}
+{% for exp in experience %}
+\textbf{ {{ exp.position | escape_latex }} } \hfill {{ exp.location | escape_latex if exp.location else '' }}
+{% if exp.company %}
+\newline
+\textit{ {{ exp.company | escape_latex }} } \hfill {{ exp.years | escape_latex }}
+{% endif %}
+{% if exp.description %}
+{{ exp.description | format_bullets | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+{% endif %}
+
+% Projects Section
+{% if projects %}
+\section*{Projects}
+{% for proj in projects %}
+\textbf{ {{ proj.name | escape_latex }} } {% if proj.link %}\hfill \href{ {{ proj.link | escape_latex }} }{🔗 Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies | escape_latex }}}
+{% endif %}
+{% if proj.description %}
+{{ proj.description | format_bullets | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+{% endif %}
+
+% Skills Section
+\section*{Skills}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{: \hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming | escape_latex }} \\
+{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks | escape_latex }} \\
+{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools | escape_latex }} \\
+{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages | escape_latex }} \\
+{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications | escape_latex }} \\
+{% endif %}
+\end{tabularx}
+
+\end{document}

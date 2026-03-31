@@ -1,0 +1,1139 @@
+# with no color latex generator 
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\setmainfont{ {{ template.font }} }
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+\usepackage{parskip}
+\usepackage{tabularx}
+
+% REMOVED: Color definitions based on selected color
+% REMOVED: \definecolor{primary}{RGB}{ {{ color_rgb }} }
+
+\hypersetup{
+    colorlinks=false,
+    urlcolor=black,
+    linkcolor=black
+}
+
+\begin{document}
+
+% Header Section
+\noindent
+\begin{minipage}[t]{0.7\textwidth}
+    {\Huge \textbf{ {{ personal.name | escape_latex }} }}
+    
+    \vspace{0.2cm}
+    \small
+    \href{mailto:{{ personal.email | escape_latex }}}{📧 {{ personal.email | escape_latex }}} \\
+    {% if personal.phone %}📱 {{ personal.phone | escape_latex }} \\{% endif %}
+    {% if personal.linkedin %}\href{ {{ personal.linkedin | escape_latex }} }{🔗 LinkedIn} | {% endif %}
+    {% if personal.github %}\href{ {{ personal.github | escape_latex }} }{🐱 GitHub} | {% endif %}
+    {% if personal.portfolio %}\href{ {{ personal.portfolio | escape_latex }} }{🌐 Portfolio}{% endif %}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.25\textwidth}
+    \raggedleft
+    \small
+    Generated: {{ metadata.generated_date }}
+\end{minipage}
+
+\vspace{0.5cm}
+
+% Summary Section
+{% if personal.objective %}
+\section*{Summary}
+{{ personal.objective | escape_latex }}
+{% endif %}
+
+% Education Section
+\section*{Education}
+{% for edu in education %}
+\textbf{ {{ edu.institution | escape_latex }} } \hfill {{ edu.location | escape_latex if edu.location else '' }}
+{% if edu.degree %}
+\newline
+\textit{ {{ edu.degree | escape_latex }} } \hfill {{ edu.years | escape_latex }}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa | escape_latex }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+
+% Experience Section
+{% if experience %}
+\section*{Experience}
+{% for exp in experience %}
+\textbf{ {{ exp.position | escape_latex }} } \hfill {{ exp.location | escape_latex if exp.location else '' }}
+{% if exp.company %}
+\newline
+\textit{ {{ exp.company | escape_latex }} } \hfill {{ exp.years | escape_latex }}
+{% endif %}
+{% if exp.description %}
+{{ exp.description | format_bullets | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+{% endif %}
+
+% Projects Section
+{% if projects %}
+\section*{Projects}
+{% for proj in projects %}
+\textbf{ {{ proj.name | escape_latex }} } {% if proj.link %}\hfill \href{ {{ proj.link | escape_latex }} }{🔗 Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies | escape_latex }}}
+{% endif %}
+{% if proj.description %}
+{{ proj.description | format_bullets | escape_latex }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+{% endif %}
+
+% Skills Section
+\section*{Skills}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{: \hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming | escape_latex }} \\
+{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks | escape_latex }} \\
+{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools | escape_latex }} \\
+{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages | escape_latex }} \\
+{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications | escape_latex }} \\
+{% endif %}
+\end{tabularx}
+
+\end{document}
+
+
+
+
+simple.jinja2
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% Define a command for horizontal lines with spacing
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}\vspace{-0.5em}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \vspace{0.3cm}
+    \small
+    
+    % Line 1: Email and Phone
+    {{ email }}{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links
+    {% if linkedin %}LinkedIn{% endif %}
+    {% if github %}| GitHub{% endif %}
+    {% if portfolio %}| Portfolio{% endif %}
+    {% if leetcode %}| LeetCode{% endif %}
+\end{center}
+
+\vspace{0.5cm}
+
+% Horizontal line after header
+\sectionline
+
+{% if objective %}
+\section*{Summary}
+{{ objective }}
+\vspace{0.3cm}
+
+% Horizontal line after summary
+\sectionline
+{% endif %}
+
+{% if education %}
+\section*{Education}
+{% for edu in education %}
+\textbf{ {{ edu.institution }} }{% if edu.location %} \hfill {{ edu.location }}{% endif %}
+{% if edu.degree %}
+\newline
+{{ edu.degree }}{% if edu.years %} \hfill {{ edu.years }}{% endif %}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements }}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+
+% Horizontal line after education
+\sectionline
+{% endif %}
+
+{% if experience %}
+\section*{Experience}
+{% for exp in experience %}
+\textbf{ {{ exp.position }} }{% if exp.location %} \hfill {{ exp.location }}{% endif %}
+{% if exp.company %}
+\newline
+{{ exp.company }}{% if exp.years %} \hfill {{ exp.years }}{% endif %}
+{% endif %}
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+
+% Horizontal line after experience
+\sectionline
+{% endif %}
+
+{% if projects %}
+\section*{Projects}
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies }}}
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+\vspace{0.2cm}
+{% endfor %}
+
+% Horizontal line after projects
+\sectionline
+{% endif %}
+
+{% if has_skills %}
+\section*{Skills}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+
+% Horizontal line after skills
+\sectionline
+{% endif %}
+
+\end{document}
+
+
+
+
+
+LINING
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% Line immediately after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    {{ email }}{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links
+    {% if linkedin %}LinkedIn{% endif %}
+    {% if github %}| GitHub{% endif %}
+    {% if portfolio %}| Portfolio{% endif %}
+    {% if leetcode %}| LeetCode{% endif %}
+\end{center}
+
+\vspace{2pt}
+
+{% if objective %}
+\section*{Summary}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{Education}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} }{% if edu.location %} \hfill {{ edu.location }}{% endif %}
+{% if edu.degree %}
+\newline
+{{ edu.degree }}{% if edu.years %} \hfill {{ edu.years }}{% endif %}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements }}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{Experience}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} }{% if exp.location %} \hfill {{ exp.location }}{% endif %}
+{% if exp.company %}
+\newline
+{{ exp.company }}{% if exp.years %} \hfill {{ exp.years }}{% endif %}
+{% endif %}
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{Projects}
+\sectionline
+
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies }}}
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if has_skills %}
+\section*{Skills}
+\sectionline
+
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+\end{document}
+
+
+
+
+% ///newwwww
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% IMPORTANT: Use titlesec to control section spacing
+\usepackage{titlesec}
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}[right-sep]
+\titlespacing*{\section}{0pt}{2pt}{0pt}  % 2pt before heading, 0pt after heading
+
+% Remove paragraph indentation globally
+\setlength{\parindent}{0pt}
+
+% Line with NO space before it - will be right after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    {{ email }}{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links
+    {% if linkedin %}LinkedIn{% endif %}
+    {% if github %}| GitHub{% endif %}
+    {% if portfolio %}| Portfolio{% endif %}
+    {% if leetcode %}| LeetCode{% endif %}
+\end{center}
+
+\vspace{4pt}
+
+{% if objective %}
+\section*{Summary}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{Education}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} }{% if edu.location %} \hfill {{ edu.location }}{% endif %}
+{% if edu.degree %}
+\newline
+{{ edu.degree }}{% if edu.years %} \hfill {{ edu.years }}{% endif %}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements }}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{Experience}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} }{% if exp.location %} \hfill {{ exp.location }}{% endif %}
+{% if exp.company %}
+\newline
+{{ exp.company }}{% if exp.years %} \hfill {{ exp.years }}{% endif %}
+{% endif %}
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{Projects}
+\sectionline
+
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies }}}
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if has_skills %}
+\section*{Skills}
+\sectionline
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+\end{document}
+
+
+
+simple.jinja2
+
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% IMPORTANT: Use titlesec to control section spacing
+\usepackage{titlesec}
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}[right-sep]
+\titlespacing*{\section}{0pt}{2pt}{0pt}  % 2pt before heading, 0pt after heading
+
+% Remove paragraph indentation globally
+\setlength{\parindent}{0pt}
+
+% Line with NO space before it - will be right after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    {{ email }}{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links
+    {% if linkedin %}LinkedIn{% endif %}
+    {% if github %}| GitHub{% endif %}
+    {% if portfolio %}| Portfolio{% endif %}
+    {% if leetcode %}| LeetCode{% endif %}
+\end{center}
+
+\vspace{4pt}
+
+{% if objective %}
+\section*{Summary}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{Education}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} }{% if edu.location %} \hfill {{ edu.location }}{% endif %}
+{% if edu.degree %}
+\newline
+{{ edu.degree }}{% if edu.years %} \hfill {{ edu.years }}{% endif %}
+{% endif %}
+{% if edu.gpa %}
+\newline
+GPA: {{ edu.gpa }}
+{% endif %}
+{% if edu.achievements %}
+\newline
+{{ edu.achievements }}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{Experience}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} }{% if exp.location %} \hfill {{ exp.location }}{% endif %}
+{% if exp.company %}
+\newline
+{{ exp.company }}{% if exp.years %} \hfill {{ exp.years }}{% endif %}
+{% endif %}
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{Projects}
+\sectionline
+
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+{% if proj.technologies %}
+\newline
+\small \textit{Technologies: {{ proj.technologies }}}
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{1pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if has_skills %}
+\section*{Skills}
+\sectionline
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+\end{document} {% endcomment %}
+
+
+
+latest
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% IMPORTANT: Use titlesec to control section spacing
+\usepackage{titlesec}
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}[right-sep]
+\titlespacing*{\section}{0pt}{2pt}{0pt}  % 2pt before heading, 0pt after heading
+
+% Remove paragraph indentation globally
+\setlength{\parindent}{0pt}
+
+% Line with NO space before it - will be right after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    {{ email }}{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links
+    {% if linkedin %}LinkedIn{% endif %}
+    {% if github %}| GitHub{% endif %}
+    {% if portfolio %}| Portfolio{% endif %}
+    {% if leetcode %}| LeetCode{% endif %}
+\end{center}
+
+\vspace{4pt}
+
+{% if objective %}
+\section*{Summary}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{Education}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} } \hfill \textit{ {{ edu.years }} }
+
+\emph{ {{ edu.degree }} }{% if edu.gpa %} — CGPA: {{ edu.gpa }}{% endif %}{% if edu.percentage %} — Percentage: {{ edu.percentage }}{% endif %} \hfill \textit{ {{ edu.location }} }
+
+{% if edu.achievements %}
+\small {{ edu.achievements }}
+\normalsize
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{Experience}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} } \hfill \textit{ {{ exp.location }} }
+
+\textit{ {{ exp.company }} } \hfill \textit{ {{ exp.years }} }
+
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{Projects}
+\sectionline
+
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+
+{% if proj.technologies %}
+\small \textit{Technologies: {{ proj.technologies }}}
+\normalsize
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if skills.programming or skills.frameworks or skills.tools or skills.languages or skills.certifications %}
+\section*{Skills}
+\sectionline
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+\end{document}
+
+
+
+
+% latestttt
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% IMPORTANT: Use titlesec to control section spacing
+\usepackage{titlesec}
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}[right-sep]
+\titlespacing*{\section}{0pt}{2pt}{0pt}  % 2pt before heading, 0pt after heading
+
+% Remove paragraph indentation globally
+\setlength{\parindent}{0pt}
+
+% Line with NO space before it - will be right after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    \href{mailto:{{ email }}}{ {{ email }} }{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links
+    {% if linkedin %}\href{ {{ linkedin }} }{LinkedIn}{% endif %}
+    {% if github %}{% if linkedin %} | {% endif %}\href{ {{ github }} }{GitHub}{% endif %}
+    {% if portfolio %}{% if linkedin or github %} | {% endif %}\href{ {{ portfolio }} }{Portfolio}{% endif %}
+    {% if leetcode %}{% if linkedin or github or portfolio %} | {% endif %}\href{ {{ leetcode }} }{LeetCode}{% endif %}
+\end{center}
+
+\vspace{4pt}
+
+{% if objective %}
+\section*{Summary}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{Education}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} } \hfill \textit{ {{ edu.years }} }
+
+\emph{ {{ edu.degree }} }{% if edu.gpa %} — CGPA: {{ edu.gpa }}{% endif %}{% if edu.percentage %} — Percentage: {{ edu.percentage }}{% endif %} \hfill \textit{ {{ edu.location }} }
+
+{% if edu.achievements %}
+\small {{ edu.achievements }}
+\normalsize
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{Experience}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} } \hfill \textit{ {{ exp.location }} }
+
+\textit{ {{ exp.company }} } \hfill \textit{ {{ exp.years }} }
+
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{Projects}
+\sectionline
+
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+
+{% if proj.technologies %}
+\small \textit{Technologies: {{ proj.technologies }}}
+\normalsize
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if skills.programming or skills.frameworks or skills.tools or skills.languages or skills.certifications %}
+\section*{Skills}
+\sectionline
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+\end{document}
+
+
+
+% before making project name clickable
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=blue
+}
+
+\setlist[itemize]{leftmargin=*, nosep}
+
+% IMPORTANT: Use titlesec to control section spacing
+\usepackage{titlesec}
+% Format: \titlespacing*{command}{left}{before-sep}{after-sep}[right-sep]
+\titlespacing*{\section}{0pt}{2pt}{0pt}  % 2pt before heading, 0pt after heading
+
+% Remove paragraph indentation globally
+\setlength{\parindent}{0pt}
+
+% Line with NO space before it - will be right after heading
+\newcommand{\sectionline}{\noindent\rule{\textwidth}{0.4pt}}
+
+\begin{document}
+
+% Header - Centered with two lines
+\begin{center}
+    {\Huge \textbf{ {{ name }} }}
+    
+    \small
+    
+    % Line 1: Email and Phone
+    \href{mailto:{{ email }}}{ {{ email }} }{% if phone %} | {{ phone }}{% endif %}
+    
+    % Line break
+    \\
+    
+    % Line 2: Social links - ADDED LEETCODE
+    {% if linkedin %}\href{ {{ linkedin }} }{LinkedIn}{% endif %}
+    {% if github %}{% if linkedin %} | {% endif %}\href{ {{ github }} }{GitHub}{% endif %}
+    {% if leetcode %}{% if linkedin or github %} | {% endif %}\href{ {{ leetcode }} }{LeetCode}{% endif %}
+    {% if portfolio %}{% if linkedin or github or leetcode %} | {% endif %}\href{ {{ portfolio }} }{Portfolio}{% endif %}
+\end{center}
+
+\vspace{4pt}
+
+{% if objective %}
+\section*{SUMMARY}
+\sectionline
+
+{{ objective }}
+{% endif %}
+
+{% if education %}
+\section*{EDUCATION}
+\sectionline
+
+{% for edu in education %}
+\textbf{ {{ edu.institution }} } \hfill \textit{ {{ edu.years }} }
+
+\emph{ {{ edu.degree }} }{% if edu.gpa %} — CGPA: {{ edu.gpa }}{% endif %}{% if edu.percentage %} — Percentage: {{ edu.percentage }}{% endif %} \hfill \textit{ {{ edu.location }} }
+
+{% if edu.achievements %}
+\small {{ edu.achievements }}
+\normalsize
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if experience %}
+\section*{EXPERIENCE}
+\sectionline
+
+{% for exp in experience %}
+\textbf{ {{ exp.position }} } \hfill \textit{ {{ exp.location }} }
+
+\textit{ {{ exp.company }} } \hfill \textit{ {{ exp.years }} }
+
+{% if exp.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in exp.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if projects %}
+\section*{PROJECTS}
+\sectionline
+
+{% for proj in projects %}
+\textbf{ {{ proj.name }} }{% if proj.link %} \hfill \href{ {{ proj.link }} }{Link}{% endif %}
+
+{% if proj.technologies %}
+\small \textit{Technologies: {{ proj.technologies }}}
+\normalsize
+{% endif %}
+{% if proj.description %}
+\begin{itemize}[leftmargin=*]
+    {% for item in proj.description_items %}
+    \item {{ item }}
+    {% endfor %}
+\end{itemize}
+{% endif %}
+{% if not loop.last %}
+\vspace{8pt}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if skills.programming or skills.frameworks or skills.tools or skills.languages or skills.certifications %}
+\section*{SKILLS}
+\sectionline
+
+\noindent
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l @{:\hspace{0.5em}} X@{}}
+{% if skills.programming %}Programming & {{ skills.programming }} \\{% endif %}
+{% if skills.frameworks %}Frameworks & {{ skills.frameworks }} \\{% endif %}
+{% if skills.tools %}Tools & {{ skills.tools }} \\{% endif %}
+{% if skills.languages %}Languages & {{ skills.languages }} \\{% endif %}
+{% if skills.certifications %}Certifications & {{ skills.certifications }} \\{% endif %}
+\end{tabularx}
+{% endif %}
+
+\end{document}
